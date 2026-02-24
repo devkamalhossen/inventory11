@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pos-11_app
+    working_dir: /home/user/backup-projets/pos-11
+    volumes:
+      - .:/home/user/backup-projets/pos-11
+    networks:
+      - laravel
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+    user: "1000:1000" 
+
+    # # These lines have been added to avoid permission issues:
+    command: >
+      sh -c "chmod -R 777 /home/user/backup-projets/pos-11/bootstrap/cache &&
+             php-fpm"
+
+  webserver:
+    image: nginx:latest
+    container_name: pos-11_webserver
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/home/user/backup-projets/pos-11
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - laravel
+
+  database:
+    image: mysql:8.0
+    container_name: pos-11_database
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: pos-11
+      MYSQL_DATABASE: pos-11
+      MYSQL_USER: pos-11
+      MYSQL_PASSWORD: pos-11
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - laravel
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: pos-11_phpmyadmin
+    restart: always
+    ports:
+      - "8084:80"
+    environment:
+      PMA_HOST: pos-11_database
+      MYSQL_ROOT_PASSWORD: root
+    networks:
+      - laravel
+
+volumes:
+  dbdata:
+
+networks:
+  laravel:

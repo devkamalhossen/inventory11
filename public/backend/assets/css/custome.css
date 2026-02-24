@@ -1,0 +1,46 @@
+.product-item {
+      color: black;
+      text-decoration: none;
+      transition: background-color 0.3s ease-in-out;
+}
+
+.product-item:hover {
+      background-color: #6571ff;
+      color: white;
+}
+
+
+/* report by date range  */
+.large-select {
+      height: 40px;
+      font-size: 16px;
+      padding-right: 40px;
+      margin-right: 50px;
+      width: 250px;
+}
+
+.position-relative {
+      position: relative;
+}
+
+.calendar-icon {
+      position: absolute;
+      right: 70px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: #555;
+      pointer-events: none;
+}
+
+.dropdown-menu.p-3.custom-dropdown.position-absolute.shadow.bg-white {
+      display: none;
+      right: 59px;
+      top: 57px;
+      z-index: 1000;
+      width: 24%;
+}
+
+.logo img {
+      width: 70px !important;
+}
